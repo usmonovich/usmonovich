@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Физика и математика</title>
+<meta name="claude:search" content="Тренажёр на русском языке по формулам физики, математике и теории физики. Карточки с переворотом, викторина с вариантами, тест на время, «верно или неверно», поиск пар, избранное и повтор ошибок. Есть раздел с объяснением каждой формулы и определения. Синий фон, белые карточки в клетку, жёлтый оборот. Флешкарты, flashcards, quiz, справочник, подготовка к экзамену.">
+<meta name="description" content="Карточки, викторина и тесты по формулам физики, математике и теории физики">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2440dc">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232440dc'/><rect x='6' y='8' width='16' height='18' rx='3' fill='%23ffe14d'/><rect x='11' y='5' width='16' height='18' rx='3' fill='white'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Разделы сайта"><button id="t-home">Тренировка</button><button id="t-book">Объяснения</button><button id="t-fav">Избранное</button></nav></header>
+
+<main id="home" class="field"><div class="wrap">
+  <h1>Физика и математика</h1>
+  <div class="seg" id="deck" role="group" aria-label="Предмет"></div>
+  <div class="row" id="sets" role="group" aria-label="Какие карточки"></div>
+  <button class="pick" id="pick" aria-expanded="false" aria-controls="panel"></button>
+  <div id="panel" hidden><div class="row"><button class="chip" id="all">Выбрать все</button><button class="chip" id="none">Снять все</button></div><div id="secs"></div></div>
+  <p id="empty" hidden></p>
+  <div id="modes">
+    <section class="tile paper wide"><h2>Карточки</h2><p id="sample"></p><div class="row"><button class="big" data-go="cards" data-ord="seq">По порядку</button><button class="big" data-go="cards" data-ord="rnd">Случайно</button></div><button class="link" id="resume" hidden></button></section>
+    <section class="tile yellow"><h2>Викторина</h2><p>Вопрос и четыре варианта. Ответ и объяснение сразу.</p><button class="big" data-go="quiz">Играть</button></section>
+    <section class="tile"><h2>Тест</h2><p>Как на экзамене: время идёт, разбор ошибок в конце.</p><div class="row"><button class="big" data-go="test" data-n="10">10</button><button class="big" data-go="test" data-n="20">20</button><button class="big" data-go="test" data-n="30">30</button></div></section>
+    <section class="tile"><h2>Верно или неверно</h2><p>60 секунд. Угадай, правильный ли ответ показан. <span id="best-tf"></span></p><button class="big" data-go="tf">Старт</button></section>
+    <section class="tile yellow"><h2>Найди пару</h2><p>Соедини пять названий с ответами. <span id="best-pairs"></span></p><button class="big" data-go="pairs">Играть</button></section>
+  </div>
+</div></main>
+
+<main id="play" class="field" hidden><div class="wrap">
+  <div class="phead"><button class="link" id="quit">Выйти</button><b id="ptitle"></b><button class="link" id="ord"></button></div>
+  <div class="bar"><i id="bar"></i></div><div class="meta"><span id="pos"></span><span id="score"></span></div>
+  <div id="cards">
+    <button id="flip"><span id="in"><span class="side front"><small id="s1"></small><b id="q"></b><small>Нажми, чтобы перевернуть</small></span><span class="side rear"><small id="s2"></small><b id="a"></b><small>Ответил правильно?</small></span></span></button>
+    <div class="acts"><button id="show">Показать ответ</button><button id="no" hidden>Не знал</button><button id="yes" hidden>Знал</button></div>
+    <div class="nav2"><button class="link" id="prev">Назад</button><button class="link" id="star"></button><button class="link" id="skip">Пропустить</button></div>
+  </div>
+  <div id="stage"></div>
+</div></main>
+<div class="wrap" id="why" aria-live="polite"></div>
+
+<main id="book" class="wrap" hidden>
+  <div class="tools"><input id="find" type="search" placeholder="Найти: трение, интеграл…" aria-label="Поиск"><div class="seg light" id="bdeck" role="group" aria-label="Предмет"></div></div>
+  <div id="toc" role="group" aria-label="Разделы"></div><div id="list"></div>
+</main>
+<main id="fav" class="wrap" hidden></main>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="data.js"></script><script src="math.js"></script><script src="theory.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
